@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1228" width="1200" height="1228" font-family="-apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <style>
+    .bg { fill: #FAF8F3; }
+    .card { fill: #FFFFFF; stroke: #DDD8CC; stroke-width: 1; }
+    .num { fill: #1F1D1A; }
+    .numt { fill: #FAF8F3; font-size: 16px; font-weight: 700; text-anchor: middle; }
+    .t { fill: #1F1D1A; font-size: 19px; font-weight: 650; }
+    .d { fill: #55504A; font-size: 14.5px; }
+    .m { white-space: pre; fill: #1F1D1A; font-size: 13px; font-family: 'SF Mono', Menlo, Consolas, monospace; }
+    .mm { fill: #7A746B; font-size: 13px; font-family: 'SF Mono', Menlo, Consolas, monospace; }
+    .line { stroke: #BDB6A8; stroke-width: 2; }
+    .h { fill: #1F1D1A; font-size: 15px; font-weight: 650; letter-spacing: 0.04em; }
+    .bug { fill: #B4410E; }
+    .ok { fill: #1E7A46; }
+  </style>
+  <rect class="bg" width="1200" height="1228"/>
+
+  <text x="40" y="66" font-size="34" font-weight="700" fill="#1F1D1A">How /eval-builder builds a case</text>
+  <text x="40" y="100" class="d" font-size="16">A case is one past PR at a fixed base and head, plus what a reviewer should have said about it.</text>
+
+  <!-- connectors -->
+  <g class="line">
+    <line x1="74" y1="250" x2="74" y2="274"/><line x1="74" y1="384" x2="74" y2="408"/>
+    <line x1="74" y1="518" x2="74" y2="542"/><line x1="74" y1="652" x2="74" y2="676"/>
+    <line x1="74" y1="786" x2="74" y2="810"/><line x1="74" y1="920" x2="74" y2="944"/>
+    <line x1="74" y1="1054" x2="74" y2="1078"/>
+  </g>
+
+  <!-- step 1 -->
+  <g transform="translate(40,140)">
+    <rect class="card" width="640" height="110" rx="10"/>
+    <circle class="num" cx="34" cy="36" r="16"/><text class="numt" x="34" y="41.5">1</text>
+    <text class="t" x="66" y="42">Ask where incidents are recorded</text>
+    <text class="d" x="66" y="68">Start with the last 90 days, then go further back.</text>
+    <text class="m" x="66" y="92">[PagerDuty] [ServiceNow] [A file or folder] [Only git]</text>
+  </g>
+  <!-- step 2 -->
+  <g transform="translate(40,274)">
+    <rect class="card" width="640" height="110" rx="10"/>
+    <circle class="num" cx="34" cy="36" r="16"/><text class="numt" x="34" y="41.5">2</text>
+    <text class="t" x="66" y="42">Trace each fix back to the PR that introduced the bug</text>
+    <text class="d" x="66" y="68">Strongest evidence first: an incident, a revert, then a fix.</text>
+    <text class="m" x="66" y="92">claude code-review eval find --trace &lt;fix&gt;</text>
+  </g>
+  <!-- step 3 -->
+  <g transform="translate(40,408)">
+    <rect class="card" width="640" height="110" rx="10"/>
+    <circle class="num" cx="34" cy="36" r="16"/><text class="numt" x="34" y="41.5">3</text>
+    <text class="t" x="66" y="42">Prove it from the code</text>
+    <text class="d" x="66" y="68">The bug exists at head, not at base, and a real caller reaches it.</text>
+    <text class="d bug" x="66" y="92">A suspect is only a lead. What can't be proven is dropped.</text>
+  </g>
+  <!-- step 4 -->
+  <g transform="translate(40,542)">
+    <rect class="card" width="640" height="110" rx="10"/>
+    <circle class="num" cx="34" cy="36" r="16"/><text class="numt" x="34" y="41.5">4</text>
+    <text class="t" x="66" y="42">Pin base and head</text>
+    <text class="d" x="66" y="68">Full SHAs come only from the CLI. One case is exactly one PR.</text>
+    <text class="m" x="66" y="92">claude code-review eval find --resolve &lt;PR | commit | FIRST..LAST&gt;</text>
+  </g>
+  <!-- step 5 -->
+  <g transform="translate(40,676)">
+    <rect class="card" width="640" height="110" rx="10"/>
+    <circle class="num" cx="34" cy="36" r="16"/><text class="numt" x="34" y="41.5">5</text>
+    <text class="t" x="66" y="42">Keep only what a reviewer could have caught</text>
+    <text class="d" x="66" y="68">Judged from the diff, the repo at head, and the commit messages.</text>
+    <text class="d bug" x="66" y="92">Dropped: outages, external config, dependency bumps, product reverts.</text>
+  </g>
+  <!-- step 6 -->
+  <g transform="translate(40,810)">
+    <rect class="card" width="640" height="110" rx="10"/>
+    <rect class="ok" width="6" height="110" rx="3"/>
+    <circle class="num" cx="34" cy="36" r="16"/><text class="numt" x="34" y="41.5">6</text>
+    <text class="t" x="66" y="42">Pair each bug PR with a healthy PR</text>
+    <text class="d" x="66" y="68">Like size, area and age, with no known bug. It measures noise.</text>
+    <text class="m" x="66" y="92">claude code-review eval find --controls-for &lt;bug PR&gt;</text>
+  </g>
+  <!-- step 7 -->
+  <g transform="translate(40,944)">
+    <rect class="card" width="640" height="110" rx="10"/>
+    <rect class="bug" width="6" height="110" rx="3"/>
+    <circle class="num" cx="34" cy="36" r="16"/><text class="numt" x="34" y="41.5">7</text>
+    <text class="t" x="66" y="42">Write the finding as a reviewer would have</text>
+    <text class="d" x="66" y="68">file, line, summary, and a failure_scenario with made-up values.</text>
+    <text class="d" x="66" y="92">No person, customer, amount or date from the incident.</text>
+  </g>
+  <!-- step 8 -->
+  <g transform="translate(40,1078)">
+    <rect class="card" width="640" height="110" rx="10"/>
+    <circle class="num" cx="34" cy="36" r="16"/><text class="numt" x="34" y="41.5">8</text>
+    <text class="t" x="66" y="42">The user reads the table, then saves</text>
+    <text class="d" x="66" y="68">Nothing is saved until the user has seen it: [Save] [Change something]</text>
+    <text class="m" x="66" y="92">claude code-review eval init --add-cases -   ->  cases.yaml</text>
+  </g>
+
+  <!-- right: bug case -->
+  <g transform="translate(720,140)">
+    <rect class="card" width="440" height="444" rx="10"/>
+    <rect class="bug" width="440" height="6" rx="3"/>
+    <text class="h bug" x="24" y="42">BUG PR</text>
+    <text class="d" x="96" y="42">from step 7</text>
+    <g class="m" xml:space="preserve">
+      <text x="24" y="78">- name: pr-4812</text>
+      <text x="24" y="100">&#160;&#160;base: &lt;full SHA&gt;</text>
+      <text x="24" y="122">&#160;&#160;head: &lt;full SHA&gt;</text>
+      <text x="24" y="144">&#160;&#160;expected_findings:</text>
+      <text x="24" y="166">&#160;&#160;&#160;&#160;- file: src/refunds/retry.py</text>
+      <text x="24" y="188">&#160;&#160;&#160;&#160;&#160;&#160;line: 88</text>
+      <text x="24" y="210">&#160;&#160;&#160;&#160;&#160;&#160;severity: important</text>
+      <text x="24" y="232">&#160;&#160;&#160;&#160;&#160;&#160;summary: &gt;</text>
+      <text x="24" y="254" xml:space="preserve">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;A refund can post twice, because the</text>
+      <text x="24" y="276" xml:space="preserve">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;retry sends a new idempotency key.</text>
+      <text x="24" y="298">&#160;&#160;&#160;&#160;&#160;&#160;failure_scenario: &gt;</text>
+      <text x="24" y="320" xml:space="preserve">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;The provider answers late, and a</text>
+      <text x="24" y="342" xml:space="preserve">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;$50 refund is paid twice.</text>
+      <text x="24" y="364">&#160;&#160;source: INC-1042, fixed in PR 4890</text>
+    </g>
+    <text class="d" x="24" y="402">The name never tells the bug. The source holds</text>
+    <text class="d" x="24" y="422">ids only.</text>
+  </g>
+
+  <!-- right: healthy case -->
+  <g transform="translate(720,608)">
+    <rect class="card" width="440" height="222" rx="10"/>
+    <rect class="ok" width="440" height="6" rx="3"/>
+    <text class="h ok" x="24" y="42">HEALTHY PR</text>
+    <text class="d" x="132" y="42">from step 6</text>
+    <g class="m" xml:space="preserve">
+      <text x="24" y="78">- name: pr-4795</text>
+      <text x="24" y="100">&#160;&#160;base: &lt;full SHA&gt;</text>
+      <text x="24" y="122">&#160;&#160;head: &lt;full SHA&gt;</text>
+      <text x="24" y="144">&#160;&#160;expected_findings: []</text>
+    </g>
+    <text class="d" x="24" y="180">Any comment the reviewer leaves here is an</text>
+    <text class="d" x="24" y="200">extra: noise until the user labels it real.</text>
+  </g>
+
+  <!-- right: set size -->
+  <g transform="translate(720,854)">
+    <rect class="card" width="440" height="334" rx="10"/>
+    <text class="h" x="24" y="42">HOW THE SET GROWS</text>
+    <text font-size="44" font-weight="700" fill="#1F1D1A" x="24" y="104">3</text>
+    <text class="d" x="110" y="86">bug PRs in the first round,</text>
+    <text class="d" x="110" y="106">10 in each later round</text>
+    <text font-size="44" font-weight="700" fill="#1F1D1A" x="24" y="176">1:1</text>
+    <text class="d" x="110" y="158">one healthy PR per bug PR,</text>
+    <text class="d" x="110" y="178">never padded to reach a count</text>
+    <text font-size="44" font-weight="700" fill="#1F1D1A" x="24" y="248">20</text>
+    <text class="d" x="110" y="230">bug PRs: a third of the cases become</text>
+    <text class="d" x="110" y="250">held-out test cases, and tuning starts</text>
+    <text font-size="44" font-weight="700" fill="#1F1D1A" x="24" y="314">200</text>
+    <text class="d" x="110" y="296">findings, with as many healthy PRs,</text>
+    <text class="d" x="110" y="316">suit a rollout decision</text>
+  </g>
+
+</svg>
